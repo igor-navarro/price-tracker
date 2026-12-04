@@ -2,6 +2,8 @@
 
 Comparador de preços em Python: lê o preço de páginas de produto (via JSON-LD) em várias lojas e mostra o menor.
 
+![Testes](https://github.com/igor-navarro/price-tracker/actions/workflows/tests.yml/badge.svg)
+
 ## Lojas testadas
 - Kabum: funciona
 - Terabyte: funciona
