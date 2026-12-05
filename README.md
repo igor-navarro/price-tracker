@@ -44,3 +44,16 @@ Edite o `produtos.json` com o nome do produto, o preço-alvo e os links de cada 
 1. Crie um bot com o @BotFather e pegue o token.
 2. Copie `.env.example` para `.env` e preencha o token e o chat id.
 3. Nunca suba o `.env` para o GitHub.
+
+## Instalação
+```bash
+git clone https://github.com/igor-navarro/price-tracker.git
+cd price-tracker
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+Depois copie `.env.example` para `.env` (opcional, só para o alerta no Telegram) e rode:
+```bash
+python comparar.py
+```
