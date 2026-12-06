@@ -1,4 +1,5 @@
 import json
+import time
 
 import requests
 from bs4 import BeautifulSoup
@@ -10,6 +11,26 @@ HEADERS = {
     ),
     "Accept-Language": "pt-BR,pt;q=0.9",
 }
+
+TENTATIVAS = 3
+ESPERA = 2  # segundos (multiplica a cada tentativa)
+
+
+def _baixar(url):
+    """Baixa a página, tentando de novo em falhas temporárias."""
+    for tentativa in range(1, TENTATIVAS + 1):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=15)
+            resp.raise_for_status()
+            return resp
+        except requests.RequestException as e:
+            resposta = getattr(e, "response", None)
+            status = resposta.status_code if resposta is not None else None
+            temporario = status is None or status in (403, 429) or status >= 500
+
+            if tentativa == TENTATIVAS or not temporario:
+                raise
+            time.sleep(ESPERA * tentativa)
 
 
 def _achar_produto(dado):
@@ -41,8 +62,7 @@ def _para_float(valor):
 
 def extrair_preco(url):
     """Devolve {'titulo': ..., 'preco': ..., 'link': ...} ou None."""
-    resp = requests.get(url, headers=HEADERS, timeout=15)
-    resp.raise_for_status()
+    resp = _baixar(url)
 
     sopa = BeautifulSoup(resp.text, "html.parser")
     for bloco in sopa.find_all("script", type="application/ld+json"):
