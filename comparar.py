@@ -4,6 +4,7 @@ from urllib.parse import urlparse
 import requests
 
 import historico
+import notificar
 from lojas.jsonld import extrair_preco
 
 
@@ -50,6 +51,10 @@ def main():
             alvo = dados.get("alvo")
             if alvo and preco <= alvo:
                 print(f"\nALERTA: abaixo do alvo de R$ {alvo:.2f}!")
+                notificar.enviar(
+                    f"{nome}: R$ {preco:.2f} na {loja} "
+                    f"(alvo R$ {alvo:.2f})\n{link}"
+                )
 
 
 if __name__ == "__main__":
